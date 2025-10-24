@@ -1,0 +1,208 @@
+:root{
+  --rose-color: #db0001;
+  --white-color: #fff;
+  --dark-color: #000;
+  --light-dark-color: #1f1f1f;
+  --dark-sea-color: #303030;
+  --grey-color: #777;
+
+  /* Font size */
+  --fs-1: 30px;
+  --fs-2: 26px;
+  --fs-3: 18px;
+  --fs-4: 16px;
+
+  /* Font weight */
+  --fw-500: 500;
+  --fw-600: 600;
+  --fw-700: 700;
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'poppins', sans-serif;
+}
+
+a{
+  text-decoration: none;
+}
+
+li{
+  list-style: none;
+}
+
+input{
+  border: none;
+  outline: none;
+  font-size: var(--fs-3);
+}
+
+body{
+  background: var(--dark-color);
+  color: var(--white-color);
+  overflow: hidden;
+}
+
+.logo{
+  width: 120px;
+  height: 40px;
+}
+
+.primary-txt{
+  font-size: var(--fs-3);
+  font-weight: var(--fw-600);
+  line-height: 1.5;
+}
+
+.secondary-txt{
+  font-size: var(--fs-3);
+  font-weight: var(--fw-500);
+  line-height: 1.2;
+}
+
+.link{
+  font-size: var(--fs-3);
+  color: var(--grey-color);
+}
+
+.btn{
+  font-size: var(--fs-3);
+  font-weight: var(--fw-600);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--rose-color);
+  color: var(--white-color);
+  border: none;
+  outline: none;
+}
+
+.primary-heading{
+  font-size: var(--fs-1);
+  font-weight: var(--fw-700);
+  line-height: 1.6;
+}
+
+.secondary-heading{
+  font-size: var(--fs-2);
+  font-weight: var(--fw-600);
+  line-height: 1.4;
+}
+
+.preloader{
+  position: fixed;
+  left: 0;
+  height: 100vh;
+  z-index: 3;
+  width: 100%;
+  background: var(--dark-color);
+  display: none;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.preloader .progress-width{
+  height: 6px;
+  width: 200px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.preloader img{
+  width: 200px;
+  height: 60px;
+}
+
+.preloader.loaded{
+  display: none;
+}
+
+.progress-width .width{
+  position: absolute;
+  background: red;
+  height: 100%;
+  transition: width 0.1s ease;
+}
+
+/* Header */
+.header{
+  width: 100%;
+  height: 100vh;
+  background-image: linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)), url(../images/header-image.png);
+  background-size: cover;
+  background-position: center;
+  padding: 12px 4%;
+}
+
+.header .top-nav{
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  justify-content: space-between;
+}
+
+.header .top-nav .btn-group{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header .top-nav .btn{
+  flex-basis: 100%;
+  background: transparent;
+  border: 2px solid var(--white-color);
+  gap: 8px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.header .top-nav .btn.lang-btn img{
+  width: 14px;
+}
+
+.header-content{
+  text-align: center;
+  margin-block-start: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.header-content .primary-heading{
+  max-width: 500px;
+}
+
+.email-signup{
+  background: transparent;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  margin-block-start: 30px;
+  overflow: hidden;
+  border: 2px solid var(--white-color);
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+}
+.email-signup input{
+  flex: 1;
+  background: transparent;
+  color: var(--white-color);
+  padding: 0 10px;
+  width: 100%;
+  padding: 10px;
+}
+.email-signup .btn{
+  cursor: pointer;
+  border-radius: 0;
+  width: 100%;
+  flex: 1;
+}
+
