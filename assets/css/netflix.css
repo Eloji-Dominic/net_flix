@@ -218,6 +218,9 @@ body.loaded{
 }
 
 /* Image slider */
+.section.image-slide{
+  margin-block-start: 100px;
+}
 .image-slider{
   max-width: 250px;
   margin-inline: auto;
@@ -307,12 +310,6 @@ body.loaded{
   cursor: pointer;
   position: relative;
 }
-/* label::after{
-  content: '+';
-  position: absolute;
-  right: 10px;
-  transition: transform 0.5s;
-} */
 
 input[type="radio"]{
   display: none;
@@ -330,10 +327,6 @@ input[type="radio"]{
 .accordion input[type="radio"]:checked + label + .content{
   max-height: 600px;
   padding: 15px 0;
-}
-
-.accordion input[type="radio"]:checked + label::after{
-  transform: rotate(135deg);
 }
 
 /* footer */
@@ -365,6 +358,7 @@ input[type="radio"]{
 .footer .row{
   align-items: flex-start;
   padding: 10px 0;
+  display: grid;
 }
 
 .footer .primary-txt{
@@ -372,3 +366,137 @@ input[type="radio"]{
 }
 
 /* media queries  */
+@media (min-width: 575px) {
+  .header .top-nav .btn-group{
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .header .top-nav .btn{
+    flex-basis: unset;
+  }
+  .header-content .primary-heading{
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .email-signup {
+    margin-block-start: 70px;
+    height: 50px;
+    flex-direction: row;
+  }
+  .email-signup input{
+    flex-basis: 50%;
+    height: 100%;
+  }
+  .email-signup .btn{
+    flex-basis: 20%;
+    height: 100%;
+  }
+  .image-slider {
+    max-width: 560px;
+  }
+  label::after{
+    content: '+';
+    position: absolute;
+    right: 10px;
+    transition: transform 0.5s;
+  }
+  .accordion input[type="radio"]:checked + label::after{
+    transform: rotate(135deg);
+  }
+  .footer .row{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  :root{
+    --fs-1: 40px;
+  }
+  .section.image-slide{
+    margin-block-start: 120px;
+  }
+  .header-content .primary-heading{
+    max-width: 760px;
+  }
+  .features .row{
+    flex-direction: row-reverse;
+  }
+  .features .primary-txt{
+    text-align: left;
+  }
+  .features .secondary-heading{
+    text-align: left;
+  }
+  .header-content {
+    margin-block-start: 60px;
+  }
+  .email-signup{
+    height: 70px;
+  }
+
+}
+
+@media (min-width: 992px) {
+  :root{
+    --fs-1: 60px;
+    --fs-2: 28px;
+    --fs-3: 20px;
+  }
+  .image-slider{
+    max-width: 900px;
+  }
+
+  .image-slider::-webkit-scrollbar{
+    background: transparent;
+  }
+
+  .image-slider::-webkit-scrollbar-track{
+    background: var(--dark-sea-color);
+    border-radius: 12px;
+  }
+
+  .image-slider::-webkit-scrollbar-thumb{
+    background: var(--white-color);
+    border-radius: 12px;
+  }
+
+  .image-slider img{
+    width: 50%;
+    height: 50%;
+  }
+
+  .email-signup {
+    min-width: 700px;
+    margin-inline: auto;
+  }
+  .email-signup input{
+    flex-basis: 70%;
+  }
+  .email-signup .btn{
+    flex-basis: 30%;
+    height: 100%;
+  }
+  .accordion{
+    max-width: 700px;
+  }
+  .faq{
+    max-width: 700px;
+    margin-inline: auto;
+  }
+
+  .footer .row{
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1200px){
+  :root{
+    --fs-1: 70px;
+    --fs-2: 30px;
+    --fs-3: 22px;
+  }
+  
+  .image-slider{
+    max-width: 1100px;
+  }
+}
