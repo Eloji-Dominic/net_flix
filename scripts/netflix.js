@@ -16,6 +16,7 @@ const preloader = document.querySelector(".preloader");
 window.addEventListener("load", () => {
   setTimeout(() => {
     preloader.classList.add("loaded");
+    document.body.classList.add("loaded");
   }, 4000);
 });
 

@@ -45,6 +45,10 @@ body{
   overflow: hidden;
 }
 
+body.loaded{
+  overflow: auto;
+}
+
 .logo{
   width: 120px;
   height: 40px;
@@ -79,6 +83,7 @@ body{
   color: var(--white-color);
   border: none;
   outline: none;
+  gap: 8px;
 }
 
 .primary-heading{
@@ -93,6 +98,12 @@ body{
   line-height: 1.4;
 }
 
+.section{
+  padding-block: 50px;
+  margin-block: 50px;
+  padding-inline: 4%;
+}
+
 .preloader{
   position: fixed;
   left: 0;
@@ -100,7 +111,7 @@ body{
   z-index: 3;
   width: 100%;
   background: var(--dark-color);
-  display: none;
+  display: flex;
   align-items: center;
   flex-direction: column;
   justify-content: center;
@@ -139,13 +150,13 @@ body{
   background-image: linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)), url(../images/header-image.png);
   background-size: cover;
   background-position: center;
-  padding: 12px 4%;
+  padding: 20px 4%;
 }
 
 .header .top-nav{
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 30px;
   justify-content: space-between;
 }
 
@@ -158,12 +169,11 @@ body{
   flex-basis: 100%;
   background: transparent;
   border: 2px solid var(--white-color);
-  gap: 8px;
   padding: 10px;
   cursor: pointer;
 }
 
-.header .top-nav .btn.lang-btn img{
+.lang-btn img{
   width: 14px;
 }
 
@@ -172,7 +182,7 @@ body{
   margin-block-start: 50px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
 }
 
 .header-content .primary-heading{
@@ -199,6 +209,7 @@ body{
   width: 100%;
   padding: 10px;
 }
+
 .email-signup .btn{
   cursor: pointer;
   border-radius: 0;
@@ -206,3 +217,158 @@ body{
   flex: 1;
 }
 
+/* Image slider */
+.image-slider{
+  max-width: 250px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior: inline mandatory;
+}
+
+.image-slider::-webkit-scrollbar{
+  background: transparent;
+}
+
+.image-slider::-webkit-scrollbar-track{
+  background: var(--dark-sea-color);
+  border-radius: 12px;
+}
+
+.image-slider::-webkit-scrollbar-thumb{
+  background: var(--white-color);
+  border-radius: 12px;
+}
+.image-slider img{
+  width: 100%;
+  height: auto;
+  scroll-snap-align: start;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.image-slide .secondary-heading{
+  text-align: center;
+}
+
+/* Features */
+.features{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+}
+
+.row{
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.text-col{
+  flex-basis: 50%;
+  text-align: center;
+}
+.text-col .secondary-heading{
+  margin-bottom: 20px;
+}
+
+.img-col{
+  flex-basis: 50%;
+}
+.img-col img{
+  display: block;
+  width: 100%;
+}
+
+/* Faq */
+.faq{
+  text-align: center;
+}
+
+.accordion{
+  margin: 40px auto;
+  max-width: 500px;
+  width: 100%;
+}
+.accordion li{
+  width: 100%;
+  padding: 5px;
+}
+.accordion li label{
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: var(--dark-sea-color);
+  margin-bottom: 2px;
+  cursor: pointer;
+  position: relative;
+}
+/* label::after{
+  content: '+';
+  position: absolute;
+  right: 10px;
+  transition: transform 0.5s;
+} */
+
+input[type="radio"]{
+  display: none;
+}
+
+.accordion .content{
+  background: var(--dark-sea-color);
+  text-align: center;
+  padding: 0 20px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s, padding 0.5s;
+}
+
+.accordion input[type="radio"]:checked + label + .content{
+  max-height: 600px;
+  padding: 15px 0;
+}
+
+.accordion input[type="radio"]:checked + label::after{
+  transform: rotate(135deg);
+}
+
+/* footer */
+.footer{
+  padding: 20px 4%;
+  border-top: 2px solid var(--dark-sea-color);
+}
+
+.footer .secondary-txt{
+  margin-bottom: 30px;
+}
+
+.footer .col{
+  flex-basis: 25%;
+  flex-grow: 1;
+  margin-bottom: 20px;
+}
+
+.footer .col .link:first-child{
+  font-size: 20px;
+  font-weight: var(--fw-600);
+}
+
+.footer .col .link{
+  display: block;
+  margin-bottom: 10px;
+}
+
+.footer .row{
+  align-items: flex-start;
+  padding: 10px 0;
+}
+
+.footer .primary-txt{
+  margin-top: 20px;
+}
+
+/* media queries  */
